@@ -1,0 +1,7 @@
+outcome,item,coef_base,coef_with_confounders,n
+S_ELECPART,credib,2.404,1.676,46136
+S_ELECPART,school,0.957,0.696,46136
+S_ENGDM,credib,1.678,0.533,46791
+S_ENGDM,school,0.551,0.055,46791
+S_INTRUST,credib,1.139,0.931,46680
+S_INTRUST,school,1.008,0.939,46680

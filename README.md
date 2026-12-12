@@ -52,7 +52,9 @@ grade-8 files under `Data_G8/`.
 │   ├── 04_gap_decomp.ipynb
 │   ├── 05_robustness_T1.ipynb
 │   ├── 06_multilevel_pv.ipynb
-│   └── 07_icils_sensitivity.ipynb
+│   ├── 07_icils_sensitivity.ipynb
+│   ├── 08_measurement_invariance.ipynb
+│   └── 09_confounder_robustness.ipynb
 ├── results/
 │   ├── figures/          # generated figures (PNG + PDF, 600 dpi, grayscale)
 │   └── tables/           # generated CSV tables
@@ -74,6 +76,8 @@ from `../data`, writing to `../results`.
 | `05_robustness_T1` | Robustness panel (2013 x 2009) and a common-country composition check. |
 | `06_multilevel_pv` | Confirmatory models: plausible-value civic-knowledge outcome by Rubin's rules, a within-between (Mundlak) test of cross-level heterogeneity, and 95% confidence intervals from jackknife. |
 | `07_icils_sensitivity` | ICILS individual-level achievement model and sensitivity analyses (item-direction evidence, missing-data handling, CT-subset robustness). |
+| `08_measurement_invariance` | Cross-national comparability of the two discernment items: per-country inter-item correlation and two-item reliability, plus a predictive (slope) invariance check across the 17 countries. |
+| `09_confounder_robustness` | Robustness of the individual-level models to measured political interest, prior community participation, and political discussion (citizenship self-efficacy excluded as over-control). |
 
 ## Methods notes
 
@@ -92,6 +96,16 @@ from `../data`, writing to `../results`.
 - **Item direction.** The ICCS discernment items are recoded so that higher
   values denote stronger competence; the direction is verified empirically in
   `07_icils_sensitivity` against an achievement and a school-learning scale.
+- **Measurement comparability.** The two discernment items are weakly correlated
+  (mean within-country r = 0.14) and of low composite reliability, indicating two
+  distinct facets rather than one reflective scale; they are therefore modelled as
+  separate predictors. Predictive (slope) invariance holds in practice: freeing
+  the item-outcome slopes by country adds delta-R2 <= 0.006 (`08`).
+- **Confounder robustness.** Adding political interest, prior community
+  participation, and political discussion leaves the electoral-participation and
+  trust associations positive but sharply attenuates the digital-media-engagement
+  association (`09`). Citizenship self-efficacy is excluded as a control because it
+  correlates 0.74 with the perceived-credibility item (over-control).
 - **Figures.** All figures are grayscale, caption-free, and saved as PNG and
   PDF at 600 dpi.
 
